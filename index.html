@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Google Font Import (optional, for better typography) */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            border: none;
+            outline: none;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #f0f2f5;        /* Light background */
+            --second-bg-color: #ffffff; /* White section background */
+            --text-color: #333;         /* Dark text */
+            --main-color: #007bff;      /* Blue accent/primary color */
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 10rem 9% 2rem;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 9%;
+            background: var(--second-bg-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            color: var(--main-color);
+            font-weight: 700;
+        }
+
+        .navbar a {
+            font-size: 1rem;
+            color: var(--text-color);
+            font-weight: 500;
+            margin-left: 3rem;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover,
+        .navbar a.active {
+            color: var(--main-color);
+        }
+
+        /* Home Section */
+        .home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .home-content h3 {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .home-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--main-color);
+        }
+
+        .home-content p {
+            font-size: 1rem;
+            margin: 1.5rem 0 2rem;
+            color: #666;
+        }
+
+        .social-media a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 3rem;
+            height: 3rem;
+            background: transparent;
+            border: 0.1rem solid var(--main-color);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--main-color);
+            margin: 0.5rem 0.5rem 2rem 0;
+            transition: 0.5s ease;
+        }
+
+        .social-media a:hover {
+            background: var(--main-color);
+            color: var(--second-bg-color);
+            box-shadow: 0 0 1rem var(--main-color);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 2rem;
+            background: var(--main-color);
+            border-radius: 0.5rem;
+            box-shadow: 0 0 1rem var(--main-color);
+            font-size: 1rem;
+            color: var(--second-bg-color);
+            letter-spacing: 0.1rem;
+            font-weight: 600;
+            transition: 0.5s ease;
+        }
+
+        .btn:hover {
+            background: #0056b3; /* Darker blue on hover */
+            box-shadow: 0 0 1.5rem #0056b3;
+        }
+
+        .home-img img {
+            width: 25vw;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Common Section Heading */
+        .heading {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .heading span {
+            color: var(--main-color);
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--second-bg-color);
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .skill-box {
+            flex: 1 1 15rem; /* Allows flexible width for responsiveness */
+            background: var(--bg-color);
+            padding: 3rem 2rem 4rem;
+            border-radius: 1rem;
+            text-align: center;
+            border: 0.2rem solid var(--bg-color);
+            transition: 0.5s ease;
+        }
+
+        .skill-box:hover {
+            border-color: var(--main-color);
+            transform: scale(1.02);
+        }
+
+        .skill-box i {
+            font-size: 3rem;
+            color: var(--main-color);
+        }
+
+        .skill-box h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        /* Projects Section */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-box {
+            background: var(--second-bg-color);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-box h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--main-color);
+        }
+
+        .project-box p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .project-link {
+            color: var(--main-color);
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg-color);
+        }
+
+        .contact form {
+            max-width: 70rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact form .input-box {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .contact form .input-box input,
+        .contact form textarea {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            color: var(--text-color);
+            background: var(--second-bg-color);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            resize: none;
+        }
+
+        .contact form .input-box input:nth-child(2) {
+            margin-right: 0;
+        }
+
+        .contact form .input-box input {
+            width: 49%;
+        }
+
+        .contact form .btn {
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 1.5rem 9%;
+            background: var(--second-bg-color);
+            border-top: 1px solid #ddd;
+        }
+
+        .footer p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .footer-iconTop a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.5rem;
+            background: var(--main-color);
+            border-radius: 0.5rem;
+            transition: 0.5s ease;
+        }
+
+        .footer-iconTop a i {
+            font-size: 1rem;
+            color: var(--second-bg-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">Your Name</a>
+        <nav class="navbar">
+            <a href="#about" class="active">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="home" id="about">
+        <div class="home-content">
+            <h3>Hello, I am</h3>
+            <h1>[Rahul]</h1>
+            <p class="text-animation">And I'm a <span id="role-text">Web Developer</span></p>
+            <p>Passionate [Your Field, e.g., Full Stack Developer] with a focus on creating fast, accessible, and user-friendly digital experiences.</p>
+            <div class="social-media">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/rahul95448/b"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+            <a href="[Link to Your Resume PDF]" class="btn" target="_blank">Download CV</a>
+        </div>
+        <div class="home-img">
+            </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <h2 class="heading">My <span>Skills</span></h2>
+        <div class="skills-container">
+            <div class="skill-box">
+                <i class="fab fa-html5"></i>
+                <h3>HTML5 & CSS3</h3>
+                <p>Semantic structuring and responsive design.</p>
+            </div>
+            <div class="skill-box">
+                <i class="fab fa-js-square"></i>
+                <h3>JavaScript (ES6+)</h3>
+                <p>Interactive web features and DOM manipulation.</p>
+            </div>
+            <div class="skill-box">
+                <i class="fab fa-react"></i>
+                <h3>Frameworks/Libraries</h3>
+                <p>Experience with React and Node.js for scalable apps.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2 class="heading">Latest <span>Projects</span></h2>
+        <div class="projects-container">
+            <div class="project-box">
+                <h4>E-commerce Site</h4>
+                <p>Full-stack application with user authentication and payment integration.</p>
+                <a href="#" class="project-link">View Project <i class="fas fa-external-link-alt"></i></a>
+            </div>
+            <div class="project-box">
+                <h4>Hospital Management System</h4>
+                <p>This project is a Hospital Management System (HMS) developed using Core Java and structured entirely on Object-Oriented Programming (OOP) principles. The primary objective was to digitize and manage core hospital operations efficiently. The application architecture was designed using OOP concepts like Inheritance (e.g., creating patient subclasses).</p>
+                <a href="#" class="project-link">View Project <i class="fas fa-external-link-alt"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="heading">Contact <span>Me</span></h2>
+        <form action="#">
+            <div class="input-box">
+                <input type="text" placeholder="Full Name">
+                <input type="email" placeholder="Email Address">
+            </div>
+            <div class="input-box">
+                <input type="text" placeholder="Mobile Number">
+                <input type="text" placeholder="Email Subject">
+            </div>
+            <textarea name="" id="" cols="30" rows="10" placeholder="Your Message"></textarea>
+            <input type="submit" value="Send Message" class="btn">
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 [Rahul]. All Rights Reserved.</p>
+        <div class="footer-iconTop">
+            <a href="#about"><i class="fas fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for text typing animation on the homepage
+
+        const roleTextElement = document.getElementById('role-text');
+        const roles = ["Web Developer", "Front-End Engineer", "UI/UX Enthusiast", "Code Lover"];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typingSpeed = 100;
+        let deletingSpeed = 50;
+        let pauseTime = 1500;
+
+        function type() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                // Delete mode
+                roleTextElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = deletingSpeed;
+            } else {
+                // Typing mode
+                roleTextElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+                typingSpeed = 100;
+            }
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                // Finished typing, start pause
+                typingSpeed = pauseTime;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                // Finished deleting, switch to next role
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typingSpeed = 200; // Small delay before starting next word
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+
+        // Initialize the typing effect when the window loads
+        window.onload = function() {
+            type();
+        };
+
+        // Optional: Add simple scroll-based active link highlighting
+        document.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.navbar a');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                // Check if the current scroll position is within the section
+                if (pageYOffset >= sectionTop - sectionHeight / 3) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').substring(1) === current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
